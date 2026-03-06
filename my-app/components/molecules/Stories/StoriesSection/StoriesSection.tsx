@@ -141,8 +141,7 @@ export default function Stories() {
     }
   }, [])
 
-
-  //footer detection
+  // footer detection
   useEffect(() => {
     const handleScroll = () => {
       const footer = document.querySelector('#main-footer')
@@ -158,8 +157,6 @@ export default function Stories() {
         setIsOnFooter(false)
       }
     }
-
-
 
     window.addEventListener('scroll', handleScroll)
 
@@ -237,10 +234,10 @@ export default function Stories() {
               : "bg-black text-white rounded-xl "
           }
           `}
-
       >
         +
       </button>
+
 
       {/* form */}
       {showForm && (
@@ -249,20 +246,25 @@ export default function Stories() {
           className="
             fixed inset-0 z-50
             flex items-center justify-center
-            bg-black/70 backdrop-blur-sm p-4
+            bg-black/70 backdrop-blur-sm
+            p-4 sm:p-6
+            overflow-y-auto
           "
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="
               w-full max-w-7xl bg-white rounded-2xl shadow-2xl
-              overflow-hidden flex 
+              overflow-hidden
+              flex flex-col lg:flex-row
+              my-auto
             "
           >
-            <div className="flex-1 p-8 overflow-y-auto bg-gray-50">
-              <h2 className="text-[30px] font-bold mb-5">Create New Story</h2>
+            {/* Form panel */}
+            <div className="flex-1 p-6 sm:p-8 overflow-y-auto bg-gray-50">
+              <h2 className="text-2xl sm:text-[30px] font-bold mb-5">Create New Story</h2>
 
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5 sm:gap-6">
                 <div>
                   <label className="block mb-2 font-medium">Title</label>
                   <input
@@ -307,7 +309,7 @@ export default function Stories() {
                   />
                 </div>
 
-                <div className="mt-4 flex gap-4  justify-end   ">
+                <div className="mt-4 flex gap-4 justify-end">
                   <button
                     type="submit"
                     className="
@@ -330,7 +332,7 @@ export default function Stories() {
               </form>
             </div>
 
-            <div className="flex-1 bg-gray-900 p-10 flex items-center justify-center">
+            <div className="hidden lg:flex flex-1 bg-gray-900 p-10 items-center justify-center">
               <div className="w-full max-w-100 aspect-3/4 relative rounded-xl overflow-hidden shadow-2xl">
                 <div
                   className="absolute inset-0 bg-cover bg-center"
@@ -344,21 +346,38 @@ export default function Stories() {
                   <h3 className="text-2xl font-bold mb-1">{newTitle || 'Story Title'}</h3>
                   <p className="text-[14px] opacity-90">{newAuthor || 'by Author Name'}</p>
                   <div className="my-5 h-px bg-white/40" />
-
                   <StoryButton width="100%" />
                 </div>
-              </div >
-            </div >
-          </div >
-        </div >
-      )
-      }
+              </div>
+            </div>
+
+            <div className="lg:hidden bg-gray-900 p-6 flex items-center justify-center">
+              <div className="w-full max-w-xs aspect-3/4 relative rounded-xl overflow-hidden shadow-2xl">
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url(${newImageUrl})`,
+                  }}
+                />
+
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                  <p className="text-sm opacity-90 mb-1">{formatDate(newDate)}</p>
+                  <h3 className="text-lg font-bold mb-1">{newTitle || 'Story Title'}</h3>
+                  <p className="text-xs opacity-90">{newAuthor || 'by Author Name'}</p>
+                  <div className="my-4 h-px bg-white/40" />
+                  <StoryButton width="100%" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 w-screen">
         {stories.map((story) => (
           <div
             key={story.title}
-            className="group relative h-125  cursor-pointer"
+            className="group relative h-125 cursor-pointer"
           >
             <div className="absolute inset-0 bg-linear-to-b from-black/5 to-black/70 transition-transform group-hover:-translate-y-6 duration-300" />
 
